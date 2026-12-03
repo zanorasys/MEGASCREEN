@@ -4,6 +4,14 @@
     Layout = "_LayoutPublic";
     ViewData["Title"] = "Painel TV";
     var p = Model.Personalizacao;
+    // Layout: publicidade à esquerda (área maior), senha em cima à direita, últimas embaixo à direita.
+    var layout = (p.MostrarPublicidade, p.MostrarOrdem) switch
+    {
+        (true, true) => "l-full",
+        (true, false) => "l-sem-ultimas",
+        (false, true) => "l-sem-midia",
+        _ => "l-so-senha"
+    };
 }
 @await Html.PartialAsync("_TemaPublico", p)
 
@@ -19,16 +27,9 @@ else
         <div><h1>@p.Marca</h1><small>@Model.Subtitulo</small></div>
         @if (p.MostrarHorario) {<div class="tvclock"><div class="t" id="tvClock">--:--</div><div class="d" id="tvToday"></div></div>}
     </div>
-    <div class="tv-body">
-        <div class="tv-current" id="tvCurrent">
-            <div class="lbl">Senha</div>
-            <div class="senha" id="tvSenha" style="@(p.MostrarNumero ? "" : "display:none")">—</div>
-            <div class="nm" id="tvNome">Aguardando</div>
-            <div class="sala" id="tvSala" style="@(p.MostrarSala ? "" : "display:none")"></div>
-        </div>
-        <div class="tv-side" style="@(p.MostrarOrdem ? "" : "display:none")">
-            <div class="sh">Últimas chamadas</div>
-            <div class="list" id="tvList"></div>
+    <div class="tv-body @layout">
+        @if (p.MostrarPublicidade)
+        {
             <div class="tv-media">
                 @if (p.VideoEmbedUrl is string embed)
                 {
@@ -38,12 +39,29 @@ else
                 {
                     <video src="@p.VideoUrl" autoplay muted loop playsinline></video>
                 }
+                else if (!string.IsNullOrWhiteSpace(p.LogoUrl))
+                {
+                    <img class="tv-media-logo" src="@p.LogoUrl" alt="@p.Marca">
+                }
                 else
                 {
                     <span>Área de vídeo / publicidade</span>
                 }
             </div>
+        }
+        <div class="tv-current" id="tvCurrent">
+            <div class="lbl">Senha</div>
+            <div class="senha" id="tvSenha" style="@(p.MostrarNumero ? "" : "display:none")">—</div>
+            <div class="nm" id="tvNome">Aguardando</div>
+            <div class="sala" id="tvSala" style="@(p.MostrarSala ? "" : "display:none")"></div>
         </div>
+        @if (p.MostrarOrdem)
+        {
+            <div class="tv-side">
+                <div class="sh">Últimas chamadas</div>
+                <div class="list" id="tvList"></div>
+            </div>
+        }
     </div>
 </div>
 @if (p.AvisoChamada != AvisoChamada.Nenhum)
@@ -73,7 +91,8 @@ else
         $('tvSenha').textContent = a ? a.codigo : '—';
         $('tvNome').textContent = a ? (a.nome || '') : 'Aguardando';
         $('tvSala').textContent = a ? (a.ponto || '') : '';
-        $('tvList').innerHTML = ultimas.slice(1, 5).map(q =>
+        const lista = $('tvList');
+        if (lista) lista.innerHTML = ultimas.slice(1, 5).map(q =>
             `<div class="tv-row"><div class="s">${esc(q.codigo)}</div><div class="nn">${esc(q.nome || '')}<small>${esc(q.modalidade)}</small></div><div class="sl">${esc(q.ponto || '')}</div></div>`).join('');
     }
 

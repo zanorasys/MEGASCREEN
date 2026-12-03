@@ -82,7 +82,7 @@ public sealed class DatabaseInitializer(IConfiguration configuration, IDbConnect
             """;
         await db.ExecuteAsync(insertTela, new[]
         {
-            new { FilialId = centroId, Nome = "Recepção Térreo", Apelido = "REC-T", Tipo = (int)TipoTela.TvHorizontal, Predio = "A", Andar = "Térreo", Ramal = "201", Cor = "#4C5BF5", Visivel = true, SalaEsperaId = (int?)recepcaoId },
+            new { FilialId = centroId, Nome = "Recepção Térreo", Apelido = "REC-T", Tipo = (int)TipoTela.TvHorizontal, Predio = "A", Andar = "Térreo", Ramal = "201", Cor = "#E5261A", Visivel = true, SalaEsperaId = (int?)recepcaoId },
             new { FilialId = centroId, Nome = "Totem Entrada", Apelido = "TOT-1", Tipo = (int)TipoTela.TabletVertical, Predio = "A", Andar = "Térreo", Ramal = "202", Cor = "#12A150", Visivel = true, SalaEsperaId = (int?)recepcaoId },
             new { FilialId = centroId, Nome = "Laboratório 1º andar", Apelido = "LAB-1", Tipo = (int)TipoTela.TvHorizontal, Predio = "B", Andar = "1º andar", Ramal = "310", Cor = "#F5892E", Visivel = false, SalaEsperaId = (int?)labEsperaId }
         }, tx);
@@ -93,7 +93,7 @@ public sealed class DatabaseInitializer(IConfiguration configuration, IDbConnect
             """;
         await db.ExecuteAsync(insertSala, new[]
         {
-            new { FilialId = centroId, Nome = "Consultório 1", Apelido = "C1", Predio = "A", Andar = "1º", Ramal = "2011", Cor = "#4C5BF5" },
+            new { FilialId = centroId, Nome = "Consultório 1", Apelido = "C1", Predio = "A", Andar = "1º", Ramal = "2011", Cor = "#E5261A" },
             new { FilialId = centroId, Nome = "Coleta A", Apelido = "COL-A", Predio = "A", Andar = "Térreo", Ramal = "2015", Cor = "#12A150" },
             new { FilialId = centroId, Nome = "Sala de Imagem", Apelido = "IMG-1", Predio = "B", Andar = "1º", Ramal = "3101", Cor = "#F5892E" }
         }, tx);
@@ -112,7 +112,7 @@ public sealed class DatabaseInitializer(IConfiguration configuration, IDbConnect
         await db.ExecuteAsync("""
             INSERT INTO Personalizacoes
                 (FilialId, CorFundo, CorTexto, CorDestaque, Fonte, MostrarHorario, MostrarNumero, MostrarOrdem, MostrarSala, Marca)
-            VALUES (@FilialId, '#0B0D24', '#FFFFFF', '#4C5BF5', 'Manrope', 1, 1, 1, 1, 'Sua Marca');
+            VALUES (@FilialId, '#121014', '#FFFFFF', '#E5261A', 'Manrope', 1, 1, 1, 1, 'Sua Marca');
             """, new { FilialId = centroId }, tx);
 
         tx.Commit();
@@ -288,14 +288,15 @@ public sealed class DatabaseInitializer(IConfiguration configuration, IDbConnect
         BEGIN
             CREATE TABLE Personalizacoes (
                 FilialId int NOT NULL CONSTRAINT PK_Personalizacoes PRIMARY KEY,
-                CorFundo nvarchar(9) NOT NULL CONSTRAINT DF_Pers_Fundo DEFAULT('#0B0D24'),
+                CorFundo nvarchar(9) NOT NULL CONSTRAINT DF_Pers_Fundo DEFAULT('#121014'),
                 CorTexto nvarchar(9) NOT NULL CONSTRAINT DF_Pers_Texto DEFAULT('#FFFFFF'),
-                CorDestaque nvarchar(9) NOT NULL CONSTRAINT DF_Pers_Destaque DEFAULT('#4C5BF5'),
+                CorDestaque nvarchar(9) NOT NULL CONSTRAINT DF_Pers_Destaque DEFAULT('#E5261A'),
                 Fonte nvarchar(100) NOT NULL CONSTRAINT DF_Pers_Fonte DEFAULT('Manrope'),
                 MostrarHorario bit NOT NULL CONSTRAINT DF_Pers_Hora DEFAULT(1),
                 MostrarNumero bit NOT NULL CONSTRAINT DF_Pers_Numero DEFAULT(1),
                 MostrarOrdem bit NOT NULL CONSTRAINT DF_Pers_Ordem DEFAULT(1),
                 MostrarSala bit NOT NULL CONSTRAINT DF_Pers_Sala DEFAULT(1),
+                MostrarPublicidade bit NOT NULL CONSTRAINT DF_Pers_Publicidade DEFAULT(1),
                 LogoUrl nvarchar(300) NULL,
                 FundoUrl nvarchar(300) NULL,
                 VideoUrl nvarchar(300) NULL,
@@ -303,6 +304,10 @@ public sealed class DatabaseInitializer(IConfiguration configuration, IDbConnect
                 CONSTRAINT FK_Personalizacoes_Filiais FOREIGN KEY (FilialId) REFERENCES Filiais(Id) ON DELETE CASCADE
             );
         END;
+
+        IF COL_LENGTH('Personalizacoes', 'MostrarPublicidade') IS NULL
+            ALTER TABLE Personalizacoes ADD MostrarPublicidade bit NOT NULL
+                CONSTRAINT DF_Pers_Publicidade DEFAULT(1) WITH VALUES;
 
         IF OBJECT_ID('PasswordResetTokens', 'U') IS NULL
         BEGIN

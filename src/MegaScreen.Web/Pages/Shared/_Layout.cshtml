@@ -19,11 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+<partial name="_MarcaHead" model="true" />
 </head>
 <body>
+<partial name="_MarcaBody" />
 <div class="app">
 <aside class="side" id="side">
-<div class="brand"><div class="mark"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M9 20h6M8 16v4M16 16v4"/></svg></div><div><h1>Mega Screen</h1><small>Backoffice</small></div></div>
+<div class="brand"><partial name="_MarcaLogo" /></div>
 @if(perfil=="Admin"){
 <div class="filial"><button class="fbtn" type="button" onclick="this.parentElement.classList.toggle('open')"><span class="fdot"></span><div class="ftxt"><small>Filial ativa</small><b>@filialNome</b></div><span style="margin-left:auto">⌄</span></button><div class="fmenu">
 @foreach(var filial in filiais){<form method="post" asp-page="/Account/SwitchFilial" asp-route-filialId="@filial.Id"><button class="@(filial.Id==filialId?"sel":"")" type="submit">@filial.Nome @if(filial.Id==filialId){<span class="chk">✓</span>}</button></form>}

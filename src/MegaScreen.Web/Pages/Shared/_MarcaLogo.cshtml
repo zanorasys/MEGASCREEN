@@ -1,0 +1,9 @@
+@* Logo configurada no appsettings (Marca:LogoUrl). Vazio = não exibe nada. *@
+@using Microsoft.Extensions.Options
+@using MegaScreen.Web.Infrastructure
+@inject IOptions<MarcaOptions> MarcaOpt
+@{ var logo = MarcaOpt.Value.LogoUrl?.Trim(); }
+@if (!string.IsNullOrWhiteSpace(logo))
+{
+    <img class="marca-logo" src="@Url.Content(logo)" alt="Mega Screen" />
+}

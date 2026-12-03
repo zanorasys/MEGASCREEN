@@ -439,7 +439,7 @@ public sealed class AppRepository(IDbConnectionFactory connectionFactory)
     {
         using var db=Open();
         var p=await db.QueryFirstOrDefaultAsync<PersonalizacaoGeral>("""
-            SELECT FilialId,CorFundo,CorTexto,CorDestaque,CorSecundaria,Fonte,MostrarHorario,MostrarNumero,MostrarOrdem,MostrarSala,
+            SELECT FilialId,CorFundo,CorTexto,CorDestaque,CorSecundaria,Fonte,MostrarHorario,MostrarNumero,MostrarOrdem,MostrarSala,MostrarPublicidade,
                    LogoUrl,FundoUrl,VideoUrl,Marca,MidiaUrl,FonteLateralPx,FundoPadrao,NomeNaTv,AvisoChamada,AlertaEsperaMin
             FROM Personalizacoes WHERE FilialId=@filialId;
             """,new { filialId });
@@ -458,18 +458,18 @@ public sealed class AppRepository(IDbConnectionFactory connectionFactory)
             USING (SELECT @FilialId AS FilialId) AS src ON target.FilialId=src.FilialId
             WHEN MATCHED THEN UPDATE SET CorFundo=@CorFundo,CorTexto=@CorTexto,CorDestaque=@CorDestaque,CorSecundaria=@CorSecundaria,
                 Fonte=@Fonte,MostrarHorario=@MostrarHorario,MostrarNumero=@MostrarNumero,MostrarOrdem=@MostrarOrdem,
-                MostrarSala=@MostrarSala,LogoUrl=@LogoUrl,FundoUrl=@FundoUrl,VideoUrl=@VideoUrl,Marca=@Marca,
+                MostrarSala=@MostrarSala,MostrarPublicidade=@MostrarPublicidade,LogoUrl=@LogoUrl,FundoUrl=@FundoUrl,VideoUrl=@VideoUrl,Marca=@Marca,
                 MidiaUrl=@MidiaUrl,FonteLateralPx=@FonteLateralPx,FundoPadrao=@FundoPadrao,NomeNaTv=@NomeNaTv,
                 AvisoChamada=@AvisoChamada,AlertaEsperaMin=@AlertaEsperaMin,
                 AtualizadoEm=@AtualizadoEm
             WHEN NOT MATCHED THEN INSERT
-                (FilialId,CorFundo,CorTexto,CorDestaque,CorSecundaria,Fonte,MostrarHorario,MostrarNumero,MostrarOrdem,MostrarSala,LogoUrl,FundoUrl,VideoUrl,Marca,
+                (FilialId,CorFundo,CorTexto,CorDestaque,CorSecundaria,Fonte,MostrarHorario,MostrarNumero,MostrarOrdem,MostrarSala,MostrarPublicidade,LogoUrl,FundoUrl,VideoUrl,Marca,
                  MidiaUrl,FonteLateralPx,FundoPadrao,NomeNaTv,AvisoChamada,AlertaEsperaMin,AtualizadoEm)
-                VALUES (@FilialId,@CorFundo,@CorTexto,@CorDestaque,@CorSecundaria,@Fonte,@MostrarHorario,@MostrarNumero,@MostrarOrdem,@MostrarSala,@LogoUrl,@FundoUrl,@VideoUrl,@Marca,
+                VALUES (@FilialId,@CorFundo,@CorTexto,@CorDestaque,@CorSecundaria,@Fonte,@MostrarHorario,@MostrarNumero,@MostrarOrdem,@MostrarSala,@MostrarPublicidade,@LogoUrl,@FundoUrl,@VideoUrl,@Marca,
                  @MidiaUrl,@FonteLateralPx,@FundoPadrao,@NomeNaTv,@AvisoChamada,@AlertaEsperaMin,@AtualizadoEm);
             """,new
             {
-                p.FilialId,p.CorFundo,p.CorTexto,p.CorDestaque,p.CorSecundaria,p.Fonte,p.MostrarHorario,p.MostrarNumero,p.MostrarOrdem,p.MostrarSala,
+                p.FilialId,p.CorFundo,p.CorTexto,p.CorDestaque,p.CorSecundaria,p.Fonte,p.MostrarHorario,p.MostrarNumero,p.MostrarOrdem,p.MostrarSala,p.MostrarPublicidade,
                 p.LogoUrl,p.FundoUrl,p.VideoUrl,p.Marca,
                 p.MidiaUrl,p.FonteLateralPx,p.FundoPadrao,NomeNaTv=(int)p.NomeNaTv,AvisoChamada=(int)p.AvisoChamada,p.AlertaEsperaMin,
                 AtualizadoEm=DataHora.Agora()

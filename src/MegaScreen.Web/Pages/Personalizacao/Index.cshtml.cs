@@ -62,10 +62,10 @@ public partial class IndexModel(AppRepository repository, IWebHostEnvironment en
         Item.FundoUrl = await SaveFileAsync(Fundo, "fundo") ?? (RemoverFundo ? null : atual.FundoUrl);
         Item.VideoUrl = await SaveFileAsync(Video, "video") ?? (RemoverVideo ? null : atual.VideoUrl);
 
-        Item.CorFundo = Cor(Item.CorFundo, "#0B0D24");
+        Item.CorFundo = Cor(Item.CorFundo, "#121014");
         Item.CorTexto = Cor(Item.CorTexto, "#FFFFFF");
-        Item.CorDestaque = Cor(Item.CorDestaque, "#4C5BF5");
-        Item.CorSecundaria = Cor(Item.CorSecundaria, "#7C5CFC");
+        Item.CorDestaque = Cor(Item.CorDestaque, "#E5261A");
+        Item.CorSecundaria = Cor(Item.CorSecundaria, "#FF6A00");
         Item.Marca = string.IsNullOrWhiteSpace(Item.Marca) ? "Sua Marca" : Item.Marca.Trim();
         Item.Fonte = PersonalizacaoGeral.FontesPermitidas.Contains(Item.Fonte) ? Item.Fonte : "Manrope";
         Item.FundoPadrao = Item.FundoPadrao is not null && PersonalizacaoGeral.Fundos.ContainsKey(Item.FundoPadrao) ? Item.FundoPadrao : null;

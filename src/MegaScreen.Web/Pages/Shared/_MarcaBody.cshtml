@@ -1,0 +1,16 @@
+@* Usar logo após a abertura do <body>: fallback <noscript> do GTM e do Meta Pixel. *@
+@using Microsoft.Extensions.Options
+@using MegaScreen.Web.Infrastructure
+@inject IOptions<MarcaOptions> MarcaOpt
+@{
+    var gtm = MarcaOpt.Value.GtmValido;
+    var pixel = MarcaOpt.Value.PixelValido;
+}
+@if (gtm is not null)
+{
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=@gtm" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+}
+@if (pixel is not null)
+{
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=@pixel&ev=PageView&noscript=1" /></noscript>
+}

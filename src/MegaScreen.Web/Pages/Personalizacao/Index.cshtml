@@ -20,7 +20,8 @@
     <div class="card"><div class="card-head"><h2>Exibição</h2></div><div class="form-pad">
         <div class="toggle-row"><div class="tx">Mostrar horário<small>Relógio no topo do painel</small></div><div class="sw"><input asp-for="Item.MostrarHorario" data-pv="hora"><label for="Item_MostrarHorario" title="Ligar/desligar"></label></div></div>
         <div class="toggle-row"><div class="tx">Número da chamada<small>Senha em destaque</small></div><div class="sw"><input asp-for="Item.MostrarNumero" data-pv="num"><label for="Item_MostrarNumero" title="Ligar/desligar"></label></div></div>
-        <div class="toggle-row"><div class="tx">Ordem de chamada<small>Lista lateral de últimas chamadas</small></div><div class="sw"><input asp-for="Item.MostrarOrdem" data-pv="ordem"><label for="Item_MostrarOrdem" title="Ligar/desligar"></label></div></div>
+        <div class="toggle-row"><div class="tx">Publicidade / vídeo<small>Área maior, à esquerda da TV</small></div><div class="sw"><input asp-for="Item.MostrarPublicidade" data-pv="pub"><label for="Item_MostrarPublicidade" title="Ligar/desligar"></label></div></div>
+        <div class="toggle-row"><div class="tx">Últimas chamadas<small>Lista no canto inferior direito</small></div><div class="sw"><input asp-for="Item.MostrarOrdem" data-pv="ordem"><label for="Item_MostrarOrdem" title="Ligar/desligar"></label></div></div>
         <div class="toggle-row"><div class="tx">Sala / guichê<small>Destino do atendimento</small></div><div class="sw"><input asp-for="Item.MostrarSala" data-pv="sala"><label for="Item_MostrarSala" title="Ligar/desligar"></label></div></div>
         <div class="form2" style="margin-top:12px">
             <div class="field"><label>Nome do paciente na TV (LGPD)</label>
@@ -62,6 +63,7 @@
     <div class="card"><div class="card-head"><h2>Logotipo e vídeo</h2></div><div class="form-pad">
         <div class="field"><label>Logotipo <small class="hint">PNG com fundo transparente · até 5 MB</small></label><input asp-for="Logo" type="file" accept=".png,.jpg,.jpeg,.webp,.gif">
             @if (!string.IsNullOrWhiteSpace(it.LogoUrl)) {<label class="check"><input asp-for="RemoverLogo"> Remover logotipo atual (<a href="@it.LogoUrl" target="_blank">ver</a>)</label>}</div>
+        <p class="hint" style="margin:0 0 10px">O vídeo aparece na área de publicidade da TV. Sem vídeo, a área mostra o logotipo.</p>
         <div class="field"><label>Vídeo (link YouTube/Vimeo)</label><input asp-for="Item.MidiaUrl" placeholder="https://youtube.com/watch?v=..."><small class="hint">O vídeo toca sem som e em repetição. O link tem prioridade sobre o arquivo enviado.</small></div>
         <div class="field"><label>Ou envie um vídeo <small class="hint">MP4/WEBM · até 100 MB</small></label><input asp-for="Video" type="file" accept=".mp4,.webm,.ogg">
             @if (!string.IsNullOrWhiteSpace(it.VideoUrl)) {<label class="check"><input asp-for="RemoverVideo"> Remover vídeo atual (<a href="@it.VideoUrl" target="_blank">ver</a>)</label>}</div>
@@ -72,7 +74,8 @@
     <div class="card"><div class="card-head"><h2>Pré-visualização da TV</h2><span class="rt"><span class="dot"></span>Ao vivo</span></div><div class="form-pad">
         <div class="tvmini" id="tvmini" style="background:@Html.Raw(it.FundoCss);color:@it.CorTexto;font-family:'@it.Fonte',sans-serif">
             <div class="bar" id="pvBar" style="background:linear-gradient(90deg,@it.CorDestaque,@it.CorSecundaria)"><span id="pvMarca">@it.Marca</span><span id="pvHora" style="margin-left:auto"></span></div>
-            <div class="body">
+            <div class="body @(it.MostrarPublicidade && it.MostrarOrdem ? "l-full" : it.MostrarPublicidade ? "l-sem-ultimas" : it.MostrarOrdem ? "l-sem-midia" : "l-so-senha")" id="pvBody">
+                <div class="midia" id="pvMidia" style="@(it.MostrarPublicidade ? "" : "display:none")">▶ Publicidade</div>
                 <div class="main"><div class="s" id="pvNum" style="color:@it.CorDestaque">A046</div><div class="n" id="pvNome">@(it.NomePublico("Lucas Ribeiro") ?? "")</div><div id="pvSala" style="font-size:11px;background:@it.CorDestaque;padding:2px 10px;border-radius:6px;margin-top:4px;display:inline-block">Guichê 3</div></div>
                 <div class="lst" id="pvOrdem" style="font-size:@(it.FonteLateralPx - 3)px"><div><span>A047</span><span>G1</span></div><div><span>P012</span><span>G2</span></div><div><span>A048</span><span>G4</span></div></div>
             </div>
@@ -106,7 +109,10 @@
         $('#pvOrdem').style.fontSize = (Math.min(24, Math.max(10, +get('lateral').value || 14)) - 3) + 'px';
         $('#pvHora').style.visibility = get('hora').checked ? 'visible' : 'hidden';
         $('#pvNum').style.visibility = get('num').checked ? 'visible' : 'hidden';
-        $('#pvOrdem').style.visibility = get('ordem').checked ? 'visible' : 'hidden';
+        const pub = get('pub').checked, ordem = get('ordem').checked;
+        $('#pvBody').className = 'body ' + (pub && ordem ? 'l-full' : pub ? 'l-sem-ultimas' : ordem ? 'l-sem-midia' : 'l-so-senha');
+        $('#pvMidia').style.display = pub ? '' : 'none';
+        $('#pvOrdem').style.display = ordem ? '' : 'none';
         $('#pvSala').style.visibility = get('sala').checked ? 'visible' : 'hidden';
         $('#pvNome').textContent = { '0': '', '1': 'Lucas R.', '2': 'Lucas Ribeiro' }[get('nome').value] ?? '';
         const corPadrao = document.querySelector('#bgPatterns [data-cor]'); if (corPadrao) corPadrao.style.background = bg;

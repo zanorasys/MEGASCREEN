@@ -64,7 +64,7 @@ public class Tela
     [Display(Name = "Prédio"), StringLength(60)] public string? Predio { get; set; }
     [StringLength(60)] public string? Andar { get; set; }
     [StringLength(20)] public string? Ramal { get; set; }
-    [StringLength(9)] public string? Cor { get; set; } = "#4C5BF5";
+    [StringLength(9)] public string? Cor { get; set; } = "#E5261A";
     public bool Visivel { get; set; } = true;
     public int? SalaEsperaId { get; set; }
     public SalaEspera? SalaEspera { get; set; }
@@ -97,7 +97,7 @@ public class Sala
     [Display(Name = "Prédio"), StringLength(60)] public string? Predio { get; set; }
     [StringLength(60)] public string? Andar { get; set; }
     [StringLength(20)] public string? Ramal { get; set; }
-    [StringLength(9)] public string? Cor { get; set; } = "#4C5BF5";
+    [StringLength(9)] public string? Cor { get; set; } = "#E5261A";
     /// <summary>Sala de espera onde o paciente aguarda esta sala (define em qual TV a chamada aparece). Nulo = todas.</summary>
     [Display(Name = "Sala de espera")] public int? SalaEsperaId { get; set; }
 }
@@ -142,15 +142,17 @@ public class Senha
 public class PersonalizacaoGeral
 {
     public int FilialId { get; set; }
-    [StringLength(9)] public string CorFundo { get; set; } = "#0B0D24";
+    [StringLength(9)] public string CorFundo { get; set; } = "#121014";
     [StringLength(9)] public string CorTexto { get; set; } = "#FFFFFF";
-    [StringLength(9)] public string CorDestaque { get; set; } = "#4C5BF5";
-    [StringLength(9)] public string CorSecundaria { get; set; } = "#7C5CFC";
+    [StringLength(9)] public string CorDestaque { get; set; } = "#E5261A";
+    [StringLength(9)] public string CorSecundaria { get; set; } = "#FF6A00";
     [StringLength(100)] public string Fonte { get; set; } = "Manrope";
     public bool MostrarHorario { get; set; } = true;
     public bool MostrarNumero { get; set; } = true;
     public bool MostrarOrdem { get; set; } = true;
     public bool MostrarSala { get; set; } = true;
+    /// <summary>Área de vídeo/publicidade (lado esquerdo da TV).</summary>
+    public bool MostrarPublicidade { get; set; } = true;
     [StringLength(300)] public string? LogoUrl { get; set; }
     [StringLength(300)] public string? FundoUrl { get; set; }
     [StringLength(300)] public string? VideoUrl { get; set; }
@@ -166,10 +168,10 @@ public class PersonalizacaoGeral
     /// <summary>Fundos prontos (chave gravada no banco -> CSS). Só chaves conhecidas viram CSS.</summary>
     public static readonly IReadOnlyDictionary<string, string> Fundos = new Dictionary<string, string>
     {
-        ["grad1"] = "linear-gradient(120deg,#0b0d24,#242651)",
-        ["grad2"] = "#0b0d24",
-        ["grad3"] = "linear-gradient(120deg,#12132b,#3b2e6e)",
-        ["grad4"] = "linear-gradient(120deg,#0e2a2a,#0b0d24)"
+        ["grad1"] = "linear-gradient(120deg,#121014,#2A2630)",
+        ["grad2"] = "#121014",
+        ["grad3"] = "linear-gradient(120deg,#17151A,#4A1712)",
+        ["grad4"] = "linear-gradient(120deg,#0e2a2a,#121014)"
     };
 
     public static readonly string[] FontesPermitidas = ["Manrope", "Inter", "Roboto", "Space Grotesk", "Arial", "Verdana"];
